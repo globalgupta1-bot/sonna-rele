@@ -32,32 +32,6 @@
       });
     }
 
-    const menu = one("[data-menu]");
-    const menuButton = one("[data-menu-toggle]");
-    if (menu && menuButton && typeof menu.showModal === "function") {
-      menuButton.setAttribute("aria-haspopup", "dialog");
-      menuButton.addEventListener("click", (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        show(menu, menuButton);
-      });
-      for (const target of all('a[href^="#"]', menu)) {
-        target.addEventListener("click", (event) => {
-          const section = document.getElementById(target.hash.slice(1));
-          if (!section) return;
-          event.preventDefault();
-          menu.close();
-          requestAnimationFrame(() => {
-            history.pushState(null, "", target.hash);
-            section.scrollIntoView();
-            const heading = one("h2", section) || section;
-            heading.setAttribute("tabindex", "-1");
-            heading.focus({ preventScroll: true });
-          });
-        });
-      }
-    }
-
     const media = one("[data-media-dialog]");
     if (media && typeof media.showModal === "function" && location.protocol !== "file:") {
       const title = one("[data-media-title]", media);
@@ -370,7 +344,6 @@
     const portal = one("[data-sound-portal]");
     const footer = one(".footer");
     const ticker = one("[data-ticker]");
-    const sections = all(".mast-nav a").map((anchor) => [anchor, document.getElementById(anchor.hash.slice(1))]);
     const reveals = all("[data-reveal]");
     const parallax = all("[data-parallax]");
     const motionProperties = new Map();
@@ -379,7 +352,6 @@
     const headerStops = [[vinyl, [59, 24, 16]], [liveTrack || liveScene, [23, 22, 36]], [bio, [53, 30, 47]], [portal, [43, 18, 28]], [footer, [40, 14, 23]]];
     let frame = 0;
     let fragmentTimer = 0;
-    let currentAnchor;
     const requestUpdate = () => { if (!frame) frame = requestAnimationFrame(render); };
 
     function write(element, name, value) {
@@ -435,17 +407,6 @@
         return bounds.get(element);
       };
       const effects = (element, values) => queued.push([element, values]);
-      let activeSection = null;
-      for (const [anchor, section] of sections) {
-        if (section && rectOf(section).top <= viewport * .43) activeSection = anchor;
-      }
-      let headerTint = [25, 19, 28];
-      for (const [element, next] of headerStops) {
-        if (!element) continue;
-        const top = rectOf(element).top;
-        const blend = animate ? ease(ramp(top, viewport * .8, viewport * .15)) : Number(top <= viewport * .43);
-        headerTint = headerTint.map((channel, index) => mix(channel, next[index], blend));
-      }
 
       if (animate && hero && heroTrack) {
         const bounds = rectOf(heroTrack);
@@ -572,12 +533,14 @@
         }
       }
 
-      if (currentAnchor !== activeSection) {
-        currentAnchor?.removeAttribute("aria-current");
-        activeSection?.setAttribute("aria-current", "location");
-        currentAnchor = activeSection;
-      }
       if (header) {
+        let headerTint = [25, 19, 28];
+        for (const [element, next] of headerStops) {
+          if (!element) continue;
+          const top = rectOf(element).top;
+          const blend = animate ? ease(ramp(top, viewport * .8, viewport * .15)) : Number(top <= viewport * .43);
+          headerTint = headerTint.map((channel, index) => mix(channel, next[index], blend));
+        }
         write(header, "--progress", height > 0 ? clamp(window.scrollY / height) : 0);
         write(header, "--header-tint", headerTint.map(Math.round).join(" "));
         header.classList.toggle("is-solid", window.scrollY > 36);
