@@ -1,0 +1,217 @@
+.mast.artist-mast {
+  --mast-ivory: #fff1e7;
+  --mast-copper: #ffc096;
+  --mast-edge: rgb(247 183 156 / .37);
+  --mast-edge-muted: rgb(251 217 199 / .14);
+  --mast-gutter: clamp(.6rem, 2.2vw, 2.4rem);
+  align-items: stretch;
+  padding: .46rem max(var(--mast-gutter), env(safe-area-inset-right)) .32rem max(var(--mast-gutter), env(safe-area-inset-left));
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.artist-mast .mast-frame {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 108rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(.4rem, 1.5vw, 1.75rem);
+  padding-inline: clamp(.42rem, 1.2vw, 1.1rem);
+  border: 1px solid var(--mast-edge);
+  border-radius: .6rem;
+  background:
+    linear-gradient(104deg, rgb(159 62 83 / .2), transparent 42%, rgb(148 68 48 / .14)),
+    rgb(var(--header-tint, 31 13 24) / .88);
+  color: var(--mast-ivory);
+  box-shadow: 0 .7rem 2rem rgb(20 5 14 / .3), inset 0 1px rgb(255 222 204 / .08);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  pointer-events: auto;
+}
+
+.artist-mast.is-solid .mast-frame {
+  background:
+    linear-gradient(104deg, rgb(159 62 83 / .12), transparent 40%, rgb(148 68 48 / .1)),
+    rgb(var(--header-tint, 31 13 24) / .97);
+}
+
+.artist-mast .mast-frame::before {
+  position: absolute;
+  z-index: -1;
+  top: -1px;
+  left: 4%;
+  width: min(36%, 29rem);
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgb(255 204 167 / .94) 34%, transparent);
+  pointer-events: none;
+}
+
+.artist-mast .brand {
+  justify-self: start;
+  justify-content: flex-start;
+  width: auto;
+  height: 2.75rem;
+  gap: .7rem;
+  color: var(--mast-ivory);
+}
+
+.artist-mast .brand span + span { transform: none; }
+
+.artist-mast .mast-monogram {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.1rem, 3.4vw, 2.7rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgb(251 194 166 / .72);
+  border-radius: .23rem;
+  background: linear-gradient(110deg, #3f1421a0, #2b1522ac), url("./roses-640.webp") 19% 89% / 290%;
+  box-shadow: inset 0 0 .55rem rgb(239 114 122 / .32);
+  font-size: clamp(1.85rem, 2.35vw, 2.35rem);
+  line-height: .7;
+  letter-spacing: -.055em;
+}
+
+.artist-mast .mast-monogram b:first-child { transform: translateY(-.07em); }
+.artist-mast .mast-monogram b:last-child { transform: translateY(.1em); }
+
+.artist-mast .mast-wordmark {
+  display: block;
+  padding-top: .12em;
+  font: 700 clamp(2rem, 2.5vw, 2.6rem)/.78 var(--display);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .19s ease;
+}
+
+.artist-mast .brand:hover .mast-wordmark { color: var(--mast-copper); }
+
+.artist-mast .mast-nav {
+  justify-content: center;
+  gap: clamp(.12rem, .4vw, .45rem);
+}
+
+.artist-mast .mast-nav a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: .45rem clamp(.52rem, 1.04vw, 1.15rem);
+  color: var(--mast-ivory);
+  font-size: .875rem;
+  letter-spacing: .065em;
+  line-height: 1.06;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.artist-mast .mast-nav a::before {
+  position: absolute;
+  z-index: -1;
+  inset: .34rem .04rem;
+  content: "";
+  clip-path: polygon(.32rem 0, 100% 0, 100% calc(100% - .32rem), calc(100% - .32rem) 100%, 0 100%, 0 .32rem);
+  background: rgb(255 203 174 / .15);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.artist-mast .mast-nav a:is(:hover, :focus-visible) { color: var(--mast-copper); }
+.artist-mast .mast-nav a:is(:hover, :focus-visible)::before { opacity: 1; }
+.artist-mast .mast-nav a[aria-current="location"] { color: #2d1420; }
+.artist-mast .mast-nav a[aria-current="location"]::before {
+  background: linear-gradient(111deg, #ffcfac, #f1a27c);
+  opacity: 1;
+}
+
+.artist-mast .menu-toggle {
+  position: relative;
+  isolation: isolate;
+  justify-self: end;
+  gap: .68rem;
+  min-height: 2.75rem;
+  padding-inline: .8rem .52rem;
+  border: 1px solid var(--mast-edge-muted);
+  border-radius: .25rem;
+  color: var(--mast-ivory);
+  background: rgb(252 208 184 / .065);
+  font-size: .875rem;
+  letter-spacing: .075em;
+  line-height: 1.06;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.artist-mast .menu-toggle:is(:hover, :focus-visible) {
+  border-color: var(--mast-edge);
+  color: var(--mast-copper);
+  background: rgb(251 194 166 / .14);
+}
+
+.artist-mast .mast-menu-glyph {
+  position: relative;
+  display: block;
+  width: 1.48rem;
+  height: 1.48rem;
+  border: 1px solid var(--mast-edge);
+  border-radius: .13rem;
+  background: rgb(18 8 16 / .33);
+}
+
+.artist-mast .mast-menu-glyph::before, .artist-mast .mast-menu-glyph::after {
+  position: absolute;
+  right: .29rem;
+  height: 1px;
+  content: "";
+  background: var(--mast-copper);
+  transform-origin: right;
+  transition: transform .2s ease;
+}
+
+.artist-mast .mast-menu-glyph::before { top: .47rem; width: .76rem; }
+.artist-mast .mast-menu-glyph::after { bottom: .44rem; width: .51rem; }
+.artist-mast .menu-toggle:is(:hover, :focus-visible) .mast-menu-glyph::after { transform: scaleX(1.45); }
+
+.artist-mast .scroll-progress {
+  inset: auto .47rem -1px;
+  width: auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(242 172 141 / .24) 18%, rgb(242 172 141 / .24) 82%, transparent);
+}
+
+.artist-mast .scroll-progress i {
+  background: linear-gradient(90deg, #ad635b, #efa47c 56%, #ffd5a7);
+  border-radius: 2px;
+  box-shadow: 0 0 .6rem rgb(255 155 111 / .51);
+}
+
+.artist-mast :focus-visible {
+  outline-color: var(--mast-copper);
+  outline-offset: 2px;
+}
+
+@media (max-width: 50rem) {
+  .artist-mast .mast-frame { grid-template-columns: minmax(0, 1fr) auto; }
+  .artist-mast .mast-nav { display: none; }
+}
+
+@media (max-width: 44rem) {
+  .mast.artist-mast { padding-block: .28rem .16rem; }
+  .artist-mast .mast-frame { padding-inline: .42rem; }
+  .artist-mast .brand { gap: .47rem; padding-inline-start: .12rem; }
+  .artist-mast .menu-toggle { gap: .5rem; padding-inline: .65rem .42rem; }
+}
+
+@media print {
+  .mast.artist-mast { display: none; }
+}

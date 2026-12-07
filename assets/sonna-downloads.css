@@ -1,0 +1,339 @@
+#extras {
+  --wallpaper-ink: #27130e;
+  --wallpaper-light: #fff1e6;
+}
+
+#extras .wallpaper-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.4rem, 4vw, 2.8rem);
+}
+
+#extras .wallpaper-heading .chapter-head {
+  min-width: 0;
+  margin: 0;
+}
+
+#extras .wallpaper-heading h2 { font-size: clamp(4.9rem, 14vw, 15rem); }
+#extras .wallpaper-heading .carousel-controls { flex-shrink: 0; }
+#extras .wallpaper-rail { grid-auto-columns: 31.6%; gap: 2.6%; }
+
+#extras .wallpaper-card {
+  --wallpaper-tilt: -11deg;
+  --wallpaper-rise: 66%;
+  --wallpaper-face: #6d242a;
+  --wallpaper-dark: #2c1019;
+  --wallpaper-glow: #ab4138;
+  --wallpaper-photo: url("./roses-640.webp");
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+}
+
+#extras .wallpaper-card[data-tone="pink"],
+#extras .wallpaper-dialog[data-tone="pink"] {
+  --wallpaper-tilt: 9deg;
+  --wallpaper-rise: 83%;
+  --wallpaper-face: #a45773;
+  --wallpaper-dark: #502a48;
+  --wallpaper-glow: #e6a2ad;
+  --wallpaper-photo: url("./pink-640.webp");
+}
+
+#extras .wallpaper-card[data-tone="gold"],
+#extras .wallpaper-dialog[data-tone="gold"] {
+  --wallpaper-tilt: -7deg;
+  --wallpaper-rise: 74%;
+  --wallpaper-face: #774621;
+  --wallpaper-dark: #3a2119;
+  --wallpaper-glow: #d69b54;
+  --wallpaper-photo: url("./gold-640.webp");
+}
+
+#extras .wallpaper-card[data-tone="press"] {
+  --wallpaper-tilt: 6deg;
+  --wallpaper-rise: 54%;
+  --wallpaper-face: #75677e;
+  --wallpaper-dark: #382c49;
+  --wallpaper-glow: #bfacc9;
+  --wallpaper-photo: url("./silver-640.webp");
+}
+
+#extras .wallpaper-art {
+  --wallpaper-entry: 1;
+  --wallpaper-hover-scale: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.08;
+  width: 100%;
+  border: 1px solid rgb(67 31 25 / .5);
+  background:
+    radial-gradient(ellipse at 48% 45%, var(--wallpaper-glow), transparent 74%),
+    var(--wallpaper-face);
+  color: var(--wallpaper-light);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#extras .wallpaper-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -9%;
+  background: linear-gradient(25deg, var(--wallpaper-dark), transparent 83%), var(--wallpaper-photo) center 38% / cover;
+  filter: blur(.35rem);
+  opacity: .67;
+  transform: scale(calc(1 + (1 - var(--wallpaper-entry)) * .18));
+}
+
+#extras .wallpaper-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(125deg, rgb(21 9 12 / .2), transparent 44%, rgb(22 7 12 / .48));
+  pointer-events: none;
+}
+
+#extras .wallpaper-device {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: min(43%, 12rem);
+  aspect-ratio: 9 / 16;
+  border: clamp(3px, .46vw, 7px) solid #1d151c;
+  border-radius: 13% / 7.3%;
+  background: #211419;
+  box-shadow: 1px 1px 0 #997771, -.2rem .36rem .85rem #1a070cba, .55rem 1.05rem 2.05rem #1806069e;
+}
+
+#extras .wallpaper-device img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#extras .wallpaper-device::after,
+#extras .wallpaper-dialog-art::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 2.3%;
+  left: 39%;
+  width: 22%;
+  height: 2.1%;
+  border-radius: 9rem;
+  background: #1b131b;
+  pointer-events: none;
+}
+
+#extras .wallpaper-press {
+  position: relative;
+  display: block;
+  width: 67%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #e5cfe6;
+  box-shadow: .7rem 1rem 2rem #1e162cb5;
+}
+
+#extras .wallpaper-press img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% center;
+}
+
+#extras .wallpaper-press span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.2rem .65rem .6rem;
+  background: linear-gradient(transparent, #170c1cde);
+  font-size: clamp(2.1rem, 4.55vw, 4.5rem);
+  text-align: center;
+  white-space: nowrap;
+}
+
+#extras :is(.wallpaper-device, .wallpaper-press) {
+  transform:
+    translateY(calc((1 - var(--wallpaper-entry)) * var(--wallpaper-rise)))
+    rotate(calc(var(--wallpaper-tilt) - (1 - var(--wallpaper-entry)) * 17deg))
+    scale(calc(var(--wallpaper-hover-scale) - (1 - var(--wallpaper-entry)) * .13));
+}
+
+#extras .wallpaper-preview-label {
+  position: absolute;
+  inset: auto .75rem .75rem auto;
+  padding: .34rem .66rem;
+  border: 1px solid #ffdfd2ab;
+  background: #1c1018e8;
+  font: 700 .88rem/1.2 var(--body);
+}
+
+#extras .wallpaper-art:active .wallpaper-preview-label {
+  background: var(--wallpaper-light);
+  color: var(--wallpaper-ink);
+}
+
+#extras .wallpaper-card-copy {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  min-width: 0;
+}
+
+#extras .wallpaper-card-copy h3 { font-size: clamp(1.24rem, 2.1vw, 1.65rem); line-height: 1.1; }
+#extras .wallpaper-card-copy p { margin-top: .25rem; font-size: .92rem; }
+#extras .wallpaper-card-copy .button { padding-inline: .72rem; }
+
+#extras .wallpaper-dialog {
+  --wallpaper-dark: #2c1019;
+  --wallpaper-glow: #ab4138;
+  width: min(55rem, calc(100% - 1.25rem));
+  max-height: calc(100dvh - 1.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-color: #a57376;
+  background: #211322;
+  color: var(--wallpaper-light);
+}
+
+#extras .wallpaper-dialog-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+}
+
+#extras .wallpaper-dialog-stage {
+  display: grid;
+  place-items: center;
+  min-height: min(77dvh, 38rem);
+  padding: clamp(.85rem, 3vw, 2.5rem);
+  background: radial-gradient(ellipse at 46% 40%, var(--wallpaper-glow), var(--wallpaper-dark) 77%);
+}
+
+#extras .wallpaper-dialog-art {
+  position: relative;
+  width: min(64%, 15rem, calc(37dvh - 1rem));
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: .45rem solid #1e141d;
+  border-radius: 13% / 7.3%;
+  background: #1e141d;
+  box-shadow: .6rem .85rem 1.9rem #140607b1, 1px 1px 0 #cc9e8f;
+}
+
+#extras .wallpaper-dialog-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#extras .wallpaper-screen-clock {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 12% .5rem 16%;
+  background: linear-gradient(#1c101a9f 8%, #1c101a6b 55%, transparent);
+  color: #fff5ed;
+  font: 700 clamp(1.65rem, 5vw, 3.45rem)/1 var(--body);
+  text-align: center;
+  text-shadow: 0 1px .35rem #210d16;
+}
+
+#extras .wallpaper-dialog[data-view="image"] .wallpaper-dialog-art {
+  width: 100%;
+  height: min(69dvh, 34rem);
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#extras .wallpaper-dialog[data-view="image"] img { object-fit: contain; }
+#extras .wallpaper-dialog[data-view="image"] .wallpaper-screen-clock,
+#extras .wallpaper-dialog[data-view="image"] .wallpaper-dialog-art::before { display: none; }
+
+#extras .wallpaper-dialog-copy {
+  display: grid;
+  align-content: center;
+  align-items: start;
+  justify-items: start;
+  gap: .85rem;
+  padding: clamp(2rem, 5vw, 3.4rem);
+}
+
+#extras .wallpaper-dialog-copy .display { font-size: clamp(3.7rem, 7vw, 7.4rem); margin-bottom: .15rem; line-height: .8; }
+#extras .wallpaper-dialog-copy > p { color: #e7c7d7; }
+#extras .wallpaper-close { position: absolute; z-index: 2; top: .65rem; right: .65rem; background: #211322; }
+#extras .wallpaper-dialog :is(a, button):focus-visible { outline-color: #ffd2b6; }
+
+#extras .wallpaper-view-controls,
+#extras .wallpaper-dialog-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+#extras .wallpaper-view-controls button {
+  min-height: 2.75rem;
+  border: 1px solid #ad808c;
+  padding: .45rem .65rem;
+  background: transparent;
+  color: inherit;
+}
+
+#extras .wallpaper-view-controls button[aria-pressed="true"],
+#extras .wallpaper-dialog .button {
+  color: var(--wallpaper-ink);
+  background: #f4b596;
+  border-color: #f4b596;
+}
+
+#extras .wallpaper-dialog .button:hover { background: var(--wallpaper-light); border-color: var(--wallpaper-light); }
+#extras .wallpaper-dialog-nav .circle { width: 2.75rem; height: 2.75rem; }
+#extras .wallpaper-dialog .circle:hover { background: var(--wallpaper-light); color: var(--wallpaper-ink); border-color: var(--wallpaper-light); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #extras .wallpaper-art:hover { --wallpaper-hover-scale: 1.065; --wallpaper-tilt: 0deg; }
+  #extras :is(.wallpaper-device, .wallpaper-press) { transition: transform .26s var(--ease); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-scroll #extras .wallpaper-art {
+    --wallpaper-entry: var(--reveal-progress, 1);
+    opacity: 1;
+    transform: none;
+  }
+
+  .has-scroll #extras .wallpaper-art:focus-visible { --wallpaper-entry: 1; }
+}
+
+@media (max-width: 58rem) {
+  #extras .wallpaper-rail { grid-auto-columns: 46%; gap: 4%; }
+}
+
+@media (max-width: 42rem) {
+  #extras .wallpaper-heading { flex-wrap: wrap; }
+  #extras .wallpaper-heading .carousel-controls { margin-inline-start: auto; }
+  #extras .wallpaper-rail { grid-auto-columns: 78%; gap: 4%; }
+  #extras .wallpaper-dialog-grid { grid-template-columns: 1fr; }
+  #extras .wallpaper-dialog-stage { min-height: clamp(13.5rem, 46dvh, 26rem); padding: .85rem; }
+  #extras .wallpaper-dialog-art { width: min(48%, 13rem, 23dvh); }
+  #extras .wallpaper-dialog[data-view="image"] .wallpaper-dialog-art { height: clamp(13rem, 43dvh, 24.5rem); }
+  #extras .wallpaper-dialog-copy { padding: 1.2rem; gap: .58rem; }
+  #extras .wallpaper-dialog-copy .display { font-size: clamp(3.7rem, 14vw, 5.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #extras .wallpaper-dialog[open] { animation: none; }
+}

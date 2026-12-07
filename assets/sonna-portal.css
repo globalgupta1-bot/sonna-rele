@@ -1,0 +1,206 @@
+.portrait-seam {
+  position: relative;
+  isolation: isolate;
+  height: clamp(12rem, 32vw, 26rem);
+  margin-top: clamp(-1.5rem, -2vw, -.3rem);
+  background: #4c2630;
+  overflow: hidden;
+}
+.portrait-seam__image {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--seam-edge, 0%) 0);
+}
+.portrait-seam__image img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 51% 62%;
+  transform: translateY(var(--seam-y, 0px)) scale(var(--seam-scale, 1));
+}
+.portrait-seam::before {
+  position: absolute;
+  z-index: 1;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(92deg, rgb(53 22 30 / .65), transparent 55%, rgb(54 20 27 / .44));
+}
+.portrait-seam::after {
+  position: absolute;
+  z-index: 2;
+  content: "";
+  inset: .7rem;
+  border: 1px solid rgb(249 194 139 / .66);
+  pointer-events: none;
+  opacity: var(--seam-frame, 1);
+  clip-path: polygon(0 0, 46% 0, 46% 100%, 0 100%, 0 0, 54% 0, 100% 0, 100% 100%, 54% 100%, 54% 0);
+}
+
+.sound-portal {
+  position: relative;
+  isolation: isolate;
+  color: #ffebdd;
+  background: #260e18;
+  border-top: 1px solid rgb(251 171 124 / .47);
+}
+.sound-portal__frame {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: min(48rem, 88svh);
+  display: grid;
+  align-items: center;
+  background: radial-gradient(ellipse at 70% 55%, #773131 0, #3c1526 40%, #1c1324 73%, #220d17);
+}
+.sound-portal__frame::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background: #f7dcd8;
+  clip-path: polygon(0 0, 100% 0, 100% var(--portal-seam-right, 0%), 0 var(--portal-seam-left, 0%));
+}
+.sound-portal__frame::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at 79% 47%, rgb(252 148 101 / .26), transparent 54%);
+  transform: translateX(var(--portal-glow-x, 0px));
+}
+.sound-portal__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  align-items: center;
+  padding-block: clamp(4rem, 9vw, 8rem);
+  gap: clamp(1.2rem, 6vw, 7rem);
+}
+.sound-portal__art {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  width: min(100%, 33rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  transform: scale(var(--portal-scale, 1));
+}
+.sound-portal__orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotate(var(--portal-turn, 0deg));
+  background:
+    repeating-radial-gradient(circle, transparent 0 3px, rgb(247 151 111 / .35) 3.5px, transparent 4px 6px),
+    conic-gradient(from 45deg, #622837, #f1aa78 18%, #7f3941 28%, #301728 44%, #c17a58 61%, #4a1b2b 71%, #622837);
+  box-shadow: 0 0 4rem rgb(255 144 88 / .24), 0 1.7rem 4rem rgb(18 3 14 / .54);
+}
+.sound-portal__orbit::before,
+.sound-portal__orbit::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid rgb(253 189 144 / .65);
+}
+.sound-portal__orbit::before { inset: -3%; }
+.sound-portal__orbit::after { inset: -6%; border-color: rgb(249 162 123 / .28); }
+.sound-portal__portrait {
+  width: 79%;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d3a383;
+  border-radius: 50%;
+  background: #471820;
+  box-shadow: inset 0 0 2rem #381322, 0 0 0 .4rem #2e1524;
+}
+.sound-portal__portrait img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 60%;
+  transform: scale(var(--portal-photo-zoom, 1.02));
+}
+.sound-portal__portrait::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(circle, transparent 44%, rgb(45 9 24 / .48));
+}
+.sound-portal__copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  padding-left: clamp(.25rem, 3vw, 3.4rem);
+}
+.sound-portal__copy h2 {
+  font-size: clamp(5.8rem, 12vw, 13rem);
+  margin-bottom: clamp(1.15rem, 2.5vw, 2.4rem);
+  text-shadow: 0 .3rem 2.6rem rgb(24 6 19 / .6);
+}
+.has-scroll .sound-portal__copy h2 {
+  clip-path: inset(-.15em -.06em calc(var(--portal-type-cut, 0%) - .15em) -.06em);
+  transform: translateY(var(--portal-type-y, 0px));
+}
+.sound-portal__copy:focus-within {
+  --portal-type-cut: 0%;
+  --portal-type-y: 0px;
+}
+.sound-portal__link {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: .9rem;
+  width: fit-content;
+  min-height: 3.15rem;
+  padding: .7rem 1rem;
+  border: 1px solid rgb(251 180 132 / .78);
+  color: #fff2e4;
+  background: rgb(28 12 26 / .6);
+  font-weight: 700;
+  letter-spacing: .055em;
+  text-decoration: none;
+  transition: color .25s, background .25s, box-shadow .35s;
+}
+.sound-portal__link::after {
+  content: "";
+  width: .7rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 .8rem #f9b280;
+}
+.sound-portal__link:hover {
+  color: #231320;
+  background: #ffc49b;
+  box-shadow: 0 0 1.9rem rgb(241 151 108 / .31);
+}
+
+@media (max-width: 44rem) {
+  .portrait-seam { height: clamp(10.8rem, 57vw, 17rem); }
+  .portrait-seam__image img { object-position: 47% 61%; }
+  .sound-portal__inner {
+    min-height: 100%;
+    grid-template-columns: 1fr;
+    padding-block: 3.7rem 3.3rem;
+    justify-items: center;
+    gap: 2.3rem;
+  }
+  .sound-portal__art {
+    grid-row: 1;
+    grid-column: 1;
+    width: min(68vw, 20rem);
+  }
+  .sound-portal__copy {
+    grid-row: 2;
+    grid-column: 1;
+    padding-left: 0;
+    justify-self: center;
+    text-align: center;
+  }
+  .sound-portal__copy h2 { font-size: clamp(5.1rem, 21vw, 10rem); }
+}

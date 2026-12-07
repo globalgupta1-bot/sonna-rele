@@ -1,0 +1,29 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation-duration: .58s;
+  }
+
+  ::view-transition-old(root) {
+    animation-name: sonna-page-out;
+    animation-timing-function: cubic-bezier(.24, .55, .25, 1);
+  }
+
+  ::view-transition-new(root) {
+    animation-name: sonna-page-in;
+    animation-timing-function: cubic-bezier(.21, .61, .24, 1);
+  }
+
+  @keyframes sonna-page-out {
+    to { transform: translateY(-5%); filter: brightness(.67); }
+  }
+
+  @keyframes sonna-page-in {
+    from { clip-path: inset(100% 0 0); transform: translateY(3%); }
+    to { clip-path: inset(0); transform: translateY(0); }
+  }
+}
